@@ -91,17 +91,20 @@ rezero-archive/
   python scripts/prepare_assets.py
   ```
 
-## 部署到 GitHub Pages（尚未执行，等待确认）
+## 部署到 GitHub Pages
+
+- 线上地址：<https://ker0el.github.io/rezero-archive/>
+- 仓库：<https://github.com/Ker0el/rezero-archive>（`main` 为源码，`gh-pages` 分支为构建产物，Pages 从 `gh-pages` 的根目录发布）
 
 站点是纯静态单页，无后端、无路由（使用锚点导航），刷新不会 404。`vite.config.ts` 已设置 `base: './'`，所以同一份构建既可在根域名也可在 `https://<user>.github.io/<repo>/` 子路径下工作。
 
-步骤（示意）：
+更新线上版本：
 
-1. `npm run build` 生成 `dist/`。
-2. 将 `dist/` 内容发布到 `gh-pages` 分支（例如 `npx gh-pages -d dist`），或在仓库 Settings → Pages 选择 GitHub Actions 并上传 `dist` 作为 Pages artifact。
-3. 若仓库是用户主页仓库（`<user>.github.io`），同样无需修改任何路径配置。
+```bash
+npm run deploy     # build 后把 dist/ 推送到 gh-pages 分支，Pages 会自动重新构建
+```
 
-> 按照需求，本地开发与预览完成后未创建任何仓库、未推送、未部署。
+注意：CSS 自定义属性里若出现相对 `url()`，会相对样式表文件而不是页面解析（子路径部署时会 404）；需要用 `new URL(path, document.baseURI).href` 转成绝对地址（`Characters.tsx` 的表情差分条即如此处理）。
 
 ## 素材与版权
 
