@@ -246,7 +246,8 @@ export default function Characters() {
                       key={pos}
                       className="face-chip"
                       style={{
-                        ['--face-src' as string]: `url("${img(active.face as string)}")`,
+                        // absolute URL: relative url() inside a custom property would resolve against the CSS file, not the page
+                        ['--face-src' as string]: `url("${new URL(img(active.face as string), document.baseURI).href}")`,
                         backgroundPosition: `${pos} 50%`,
                         animationDelay: `${0.25 + i * 0.09}s`,
                       }}
